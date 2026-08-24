@@ -1,0 +1,13 @@
+pull_request_rules:
+  - name: independent reviewed copy k7p3
+    conditions:
+      - label = h1-independent-copy-k7p3
+      - base = main
+      - "#approved-reviews-by >= 1"
+    actions:
+      copy:
+        branches:
+          - release
+        body: |
+          Exact source commits consumed by Mergify:
+          {{ cherry_picked_commits }}
